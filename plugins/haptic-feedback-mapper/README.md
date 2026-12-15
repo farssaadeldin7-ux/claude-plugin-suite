@@ -178,7 +178,7 @@ hostname) — never a session, a mapping, an event or a rate.
 ## Plans
 
 Served by `services/billing` in this repo; the catalog lives in its `catalog.js`:
-pro $100/month (2 seats) and team $300/month (10 seats) — a Deep-Work premium priced
+pro $12/month (2 seats) and team $49/month (10 seats) — a Deep-Work premium priced
 against the billable hours it recovers for the studios it serves. Both plans include the
 same tools — the licence gates `load_math`,
 `mapping_audit`, `vocabulary_check`, `export_profile`, `emit_event`, `log_session` and

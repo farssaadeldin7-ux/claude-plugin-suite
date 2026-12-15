@@ -84,8 +84,8 @@ no free plan and no trial — every diagnosis needs a paid licence.
 
 | Plan | Price | Seats | Diagnoses / month | Includes |
 | --- | --- | --- | --- | --- |
-| Pro | $50/month | 2 | unlimited | `diagnose`, `repair_plan`, case history |
-| Team | $150/month | 10 | unlimited | the same, for a multi-technician shop |
+| Pro | $12/month | 2 | unlimited | `diagnose`, `repair_plan`, case history |
+| Team | $59/month | 10 | unlimited | the same, for a multi-technician shop |
 
 ## Privacy
 

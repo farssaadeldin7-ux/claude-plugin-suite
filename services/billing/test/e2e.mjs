@@ -285,17 +285,17 @@ try {
   assert.equal(catalog.name, 'Diagnose by Sound');
   assert.deepEqual(catalog.plans.map((p) => p.id).sort(), ['pro', 'team']);
   const pro = catalog.plans.find((p) => p.id === 'pro');
-  assert.equal(pro.price, 5000);
+  assert.equal(pro.price, 1200);
   assert.equal(pro.seats, 2);
   const team = catalog.plans.find((p) => p.id === 'team');
-  assert.equal(team.price, 15000);
+  assert.equal(team.price, 5900);
   assert.equal(team.seats, 10);
   ok('catalog lists exactly pro and team with correct prices and seats');
 
   const cssCatalog = (await api('GET', '/v1/catalog/customer-sales-support')).data;
-  assert.equal(cssCatalog.plans.find((p) => p.id === 'pro').price, 100000);
-  assert.equal(cssCatalog.plans.find((p) => p.id === 'team').price, 500000);
-  ok('customer-sales-support prices at $1,000/$5,000');
+  assert.equal(cssCatalog.plans.find((p) => p.id === 'pro').price, 19900);
+  assert.equal(cssCatalog.plans.find((p) => p.id === 'team').price, 49900);
+  ok('customer-sales-support prices at $199/$499');
 
   assert.equal((await api('GET', '/v1/catalog/nonsense')).status, 404);
   ok('unknown plugin catalog is a 404');
@@ -888,8 +888,8 @@ try {
   // ---- second plugin: ghost-post-preview ---------------------------------
   const gppCatalog = (await api('GET', '/v1/catalog/ghost-post-preview')).data;
   assert.equal(gppCatalog.name, 'Ghost Post Preview');
-  assert.equal(gppCatalog.plans.find((p) => p.id === 'pro').price, 50000);
-  assert.equal(gppCatalog.plans.find((p) => p.id === 'team').price, 200000);
+  assert.equal(gppCatalog.plans.find((p) => p.id === 'pro').price, 1900);
+  assert.equal(gppCatalog.plans.find((p) => p.id === 'team').price, 8900);
   const gppCheckout = completeCheckout('evt_gpp_1', {
     id: 'cs_gpp_1', customer: 'cus_gpp_1', subscription: 'sub_gpp_1',
     customer_details: { email: 'shop@example.com' },
@@ -1082,14 +1082,14 @@ try {
   assert.match(provisioned, /STRIPE_PRICE_GPP_PRO=price_mock_\d+/);
   assert.match(provisioned, /STRIPE_PRICE_GPP_TEAM=price_mock_\d+/);
   assert.match(provisioned, /STRIPE_WEBHOOK_SECRET=whsec_mock_created/);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'dbs_pro')?.unit_amount, 5000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'dbs_team')?.unit_amount, 15000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'gpp_pro')?.unit_amount, 50000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'gpp_team')?.unit_amount, 200000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'hfm_pro')?.unit_amount, 10000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'css_team')?.unit_amount, 500000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'pra_team')?.unit_amount, 250000);
-  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'pmr_pro')?.unit_amount, 1900);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'dbs_pro')?.unit_amount, 1200);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'dbs_team')?.unit_amount, 5900);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'gpp_pro')?.unit_amount, 1900);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'gpp_team')?.unit_amount, 8900);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'hfm_pro')?.unit_amount, 1200);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'css_team')?.unit_amount, 49900);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'pra_team')?.unit_amount, 19900);
+  assert.equal(stripeState.prices.find((p) => p.lookup_key === 'pmr_pro')?.unit_amount, 900);
   assert.equal(stripeState.prices.find((p) => p.lookup_key === 'mhc_team')?.unit_amount, 25000);
   assert.equal(stripeState.prices.length, 28);
   assert.equal(stripeState.webhooks[0].url, 'https://billing.example.test/v1/stripe/webhook');

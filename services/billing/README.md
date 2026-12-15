@@ -44,19 +44,19 @@ tool returns, not a flat tier. From `catalog.js`:
 
 | Plugin | Pro | Team |
 | --- | --- | --- |
-| Customer Sales Support | $1,000/mo | $5,000/mo |
-| Ghost Post Preview (Sales and Outreach) | $500/mo | $2,000/mo |
-| Predictive Resource Allocation | $500/mo | $2,500/mo |
-| Emotional Resonance Analyzer | $500/mo | $1,500/mo |
-| Generative Digital Twin | $200/mo | $500/mo |
-| Code-to-Visual Interpreter | $150/mo | $400/mo |
-| Podcast & Video Studio | $100/mo | $300/mo |
-| Haptic Feedback Mapper | $100/mo | $300/mo |
-| Neural-Link Intention Layer | $100/mo | $300/mo |
-| Diagnose by Sound | $50/mo | $150/mo |
-| Professor Mind-Reader | $19/mo | $25/mo |
-| Mental-Health Chatbot | $100/mo | $250/mo |
+| Customer Sales Support | $199/mo | $499/mo |
+| Podcast & Video Studio | $29/mo | $249/mo |
+| Predictive Resource Allocation | $49/mo | $199/mo |
+| Emotional Resonance Analyzer | $39/mo | $149/mo |
+| Generative Digital Twin | $29/mo | $99/mo |
+| Code-to-Visual Interpreter | $19/mo | $99/mo |
+| Ghost Post Preview (Sales and Outreach) | $19/mo | $89/mo |
+| Diagnose by Sound | $12/mo | $59/mo |
+| Neural-Link Intention Layer | $15/mo | $59/mo |
+| Haptic Feedback Mapper | $12/mo | $49/mo |
 | 5-Minute Fluency | $10/mo | $30/mo |
+| Professor Mind-Reader | $9/mo | $25/mo |
+| Mental-Health Chatbot | $9/mo | $250/mo |
 | Trail Split | $5/mo | $15/mo |
 
 Env keys follow the plugin codes: `STRIPE_PRICE_<CODE>_PRO` / `_TEAM` for DBS, GPP,
