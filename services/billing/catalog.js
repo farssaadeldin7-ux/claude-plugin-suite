@@ -14,7 +14,7 @@ export const CATALOG = {
     code: 'DBS',
     plans: {
       pro: {
-        price: 5000,
+        price: 1200,
         interval: 'month',
         features: ['diagnose', 'repair_plan', 'history'],
         limits: { diagnoses_per_month: -1 },
@@ -23,7 +23,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_DBS_PRO',
       },
       team: {
-        price: 15000,
+        price: 5900,
         interval: 'month',
         features: ['diagnose', 'repair_plan', 'history'],
         limits: { diagnoses_per_month: -1 },
@@ -38,7 +38,7 @@ export const CATALOG = {
     code: 'GPP',
     plans: {
       pro: {
-        price: 50000,
+        price: 1900,
         interval: 'month',
         features: ['lint', 'history'],
         limits: { previews_per_month: -1 },
@@ -47,7 +47,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_GPP_PRO',
       },
       team: {
-        price: 200000,
+        price: 8900,
         interval: 'month',
         features: ['lint', 'history'],
         limits: { previews_per_month: -1 },
@@ -63,7 +63,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 1900,
+        price: 900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -138,7 +138,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 10000,
+        price: 2900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -147,7 +147,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_PVS_PRO',
       },
       team: {
-        price: 30000,
+        price: 24900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -163,7 +163,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 100000,
+        price: 19900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -172,7 +172,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_CSS_PRO',
       },
       team: {
-        price: 500000,
+        price: 49900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -188,7 +188,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 10000,
+        price: 1200,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -197,7 +197,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_HFM_PRO',
       },
       team: {
-        price: 30000,
+        price: 4900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -213,7 +213,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 10000,
+        price: 900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -238,7 +238,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 10000,
+        price: 1500,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -247,7 +247,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_NLI_PRO',
       },
       team: {
-        price: 30000,
+        price: 5900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -263,7 +263,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 20000,
+        price: 2900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -272,7 +272,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_GDT_PRO',
       },
       team: {
-        price: 50000,
+        price: 9900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -288,7 +288,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 50000,
+        price: 3900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -297,7 +297,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_ERA_PRO',
       },
       team: {
-        price: 150000,
+        price: 14900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -313,7 +313,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 15000,
+        price: 1900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -322,7 +322,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_CVI_PRO',
       },
       team: {
-        price: 40000,
+        price: 9900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -338,7 +338,7 @@ export const CATALOG = {
     // The plugin's MCP server gates its licensed tools on the 'tools' feature.
     plans: {
       pro: {
-        price: 50000,
+        price: 4900,
         interval: 'month',
         features: ['tools'],
         limits: {},
@@ -347,7 +347,7 @@ export const CATALOG = {
         stripe_price_env: 'STRIPE_PRICE_PRA_PRO',
       },
       team: {
-        price: 250000,
+        price: 19900,
         interval: 'month',
         features: ['tools'],
         limits: {},
