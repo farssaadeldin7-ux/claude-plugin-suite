@@ -112,8 +112,12 @@ const child = spawn(process.execPath, [serverPath], {
     STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
     STRIPE_PRICE_DBS_PRO: 'price_pro_mock',
     STRIPE_PRICE_DBS_TEAM: 'price_team_mock',
+    STRIPE_PRICE_DBS_PRO_YEAR: 'price_pro_year_mock',
+    STRIPE_PRICE_DBS_TEAM_YEAR: 'price_team_year_mock',
     STRIPE_PRICE_GPP_PRO: 'price_gpp_pro_mock',
     STRIPE_PRICE_GPP_TEAM: 'price_gpp_team_mock',
+    STRIPE_PRICE_GPP_PRO_YEAR: 'price_gpp_pro_year_mock',
+    STRIPE_PRICE_GPP_TEAM_YEAR: 'price_gpp_team_year_mock',
     BILLING_ALLOWED_ORIGINS: 'https://www.codestudioplugin.com, https://codestudioplugin.com',
   },
   stdio: ['ignore', 'ignore', 'pipe'],
@@ -283,14 +287,14 @@ try {
   // ---- catalog ------------------------------------------------------------
   const catalog = (await api('GET', '/v1/catalog/diagnose-by-sound')).data;
   assert.equal(catalog.name, 'Diagnose by Sound');
-  assert.deepEqual(catalog.plans.map((p) => p.id).sort(), ['pro', 'team']);
+  assert.deepEqual(catalog.plans.map((p) => p.id).sort(), ['pro', 'pro_yearly', 'team', 'team_yearly']);
   const pro = catalog.plans.find((p) => p.id === 'pro');
   assert.equal(pro.price, 1200);
   assert.equal(pro.seats, 2);
   const team = catalog.plans.find((p) => p.id === 'team');
   assert.equal(team.price, 5900);
   assert.equal(team.seats, 10);
-  ok('catalog lists exactly pro and team with correct prices and seats');
+  ok('catalog lists pro, team and their yearly twins with correct prices and seats');
 
   const cssCatalog = (await api('GET', '/v1/catalog/customer-sales-support')).data;
   assert.equal(cssCatalog.plans.find((p) => p.id === 'pro').price, 19900);
@@ -311,7 +315,7 @@ try {
   assert.equal(bare.data.plugins.length, 14);
   const bareDbs = bare.data.plugins.find((p) => p.id === 'diagnose-by-sound');
   assert.equal(bareDbs.name, 'Diagnose by Sound');
-  assert.deepEqual(bareDbs.plans.map((p) => p.id).sort(), ['pro', 'team']);
+  assert.deepEqual(bareDbs.plans.map((p) => p.id).sort(), ['pro', 'pro_yearly', 'team', 'team_yearly']);
   ok('the bare catalog route lists every plugin instead of 404ing');
 
   // This harness configures price ids for DBS and GPP only, so those plans
@@ -945,7 +949,7 @@ try {
     assert.ok(ids.includes('diagnose-by-sound') && ids.includes('ghost-post-preview'), 'the index lists every plugin');
     assert.equal(ids.length, Object.keys(CATALOG).length);
     const dbs = index.data.plugins.find((p) => p.id === 'diagnose-by-sound');
-    assert.deepEqual(dbs.plans.map((p) => p.id).sort(), ['pro', 'team']);
+    assert.deepEqual(dbs.plans.map((p) => p.id).sort(), ['pro', 'pro_yearly', 'team', 'team_yearly']);
     assert.equal(dbs.name, 'Diagnose by Sound');
   }
   ok('GET /v1/catalog answers with an index of every plugin instead of 404 No catalog for "catalog"');
@@ -958,9 +962,9 @@ try {
   // server runs with DBS and GPP prices set and no others.
   {
     const dbsPlans = (await api('GET', '/v1/catalog/diagnose-by-sound')).data.plans;
-    assert.deepEqual(dbsPlans.map((p) => p.available), [true, true], 'a provisioned plan is available');
+    assert.deepEqual(dbsPlans.map((p) => p.available), [true, true, true, true], 'a provisioned plan is available');
     const cssPlans = (await api('GET', '/v1/catalog/customer-sales-support')).data.plans;
-    assert.deepEqual(cssPlans.map((p) => p.available), [false, false], 'an unprovisioned plan is not available');
+    assert.deepEqual(cssPlans.map((p) => p.available), [false, false, false, false], 'an unprovisioned plan is not available');
     // and the flag agrees with what checkout actually does
     const css = await api('POST', '/v1/checkout', { body: { plugin_id: 'customer-sales-support', plan: 'pro' } });
     assert.equal(css.status, 503);
@@ -1091,7 +1095,7 @@ try {
   assert.equal(stripeState.prices.find((p) => p.lookup_key === 'pra_team')?.unit_amount, 19900);
   assert.equal(stripeState.prices.find((p) => p.lookup_key === 'pmr_pro')?.unit_amount, 900);
   assert.equal(stripeState.prices.find((p) => p.lookup_key === 'mhc_team')?.unit_amount, 25000);
-  assert.equal(stripeState.prices.length, 28);
+  assert.equal(stripeState.prices.length, 56);
   assert.equal(stripeState.webhooks[0].url, 'https://billing.example.test/v1/stripe/webhook');
   ok('setup-stripe provisions both plugins’ products, per-plugin prices, webhook, and the env file');
 

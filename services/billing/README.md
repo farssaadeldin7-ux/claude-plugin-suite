@@ -38,9 +38,12 @@ a full licence it is refused with `seat_limit_reached`.
 
 ## Plans
 
-Every plugin sells the same two-plan shape — `pro` (2 seats) and `team` (10 seats),
+Every plugin sells the same plan shape — `pro` (2 seats) and `team` (10 seats),
 each gating the features its MCP server checks — priced per plugin on the value the
-tool returns, not a flat tier. From `catalog.js`:
+tool returns, not a flat tier. Each also has a yearly twin (`pro_yearly`,
+`team_yearly`) at ten times the monthly price, i.e. two months free; Trail Split's
+yearly tier is the exception, priced at $15/$45 a year outright. Monthly prices
+from `catalog.js`:
 
 | Plugin | Pro | Team |
 | --- | --- | --- |
@@ -59,8 +62,9 @@ tool returns, not a flat tier. From `catalog.js`:
 | Mental-Health Chatbot | $9/mo | $250/mo |
 | Trail Split | $5/mo | $15/mo |
 
-Env keys follow the plugin codes: `STRIPE_PRICE_<CODE>_PRO` / `_TEAM` for DBS, GPP,
-PMR, FMF, TSP, PVS, CSS, HFM, MHC, NLI, GDT, ERA, CVI and PRA.
+Env keys follow the plugin codes: `STRIPE_PRICE_<CODE>_PRO` / `_TEAM` (and
+`_PRO_YEAR` / `_TEAM_YEAR` for the yearly twins) for DBS, GPP, PMR, FMF, TSP, PVS,
+CSS, HFM, MHC, NLI, GDT, ERA, CVI and PRA.
 
 **The pro/team split is seats, deliberately.** Both plans of every plugin carry
 identical `features` and `limits`; the licence gates what a plugin's server checks, not
