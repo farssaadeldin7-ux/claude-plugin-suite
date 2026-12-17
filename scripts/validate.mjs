@@ -163,6 +163,13 @@ for (const id of onDisk) {
     }
     if (/[\u{1F300}-\u{1FAFF}\u{2700}-\u{27BF}]/u.test(text)) warn(`${rel}: contains emoji`);
 
+    // Design rule 3: the limits section is mandatory. Accept the heading
+    // shapes the suite actually uses — "Limits ...", "What this skill
+    // cannot do / does not do", "... constraints", "Ethics boundary".
+    if (!/^## .*(limits?|cannot|does not|constraints?|boundar)/im.test(text)) {
+      err(`${rel}: no limits-type section (needs an H2 naming limits, what it cannot or does not do, constraints, or a boundary)`);
+    }
+
     // every referenced reference file must exist
     const refsDir = path.join(skillsDir, skill, 'references');
     for (const m of text.matchAll(/references\/([\w.-]+\.md)/g)) {
